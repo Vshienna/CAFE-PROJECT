@@ -12,22 +12,37 @@ def viewmenu():
           "(1)Expresso\n", 
           "(2)Latte\n", 
           "(3)Mathca\n")
-    
+    print("\n====YOUR ORDER====\n", cart)
+
+def recipt():
+    print("\n=====RECIPT====\n")
+    total = 0
+    for item, price, quantity in cart:
+        subtotal = price * quantity
+        total += subtotal
+        print(f"{item} x {quantity} = {subtotal}")
+        print(f"Total = {total}")
 
 while True:
     viewmenu()
-    choice=input("\nEnter Item Name or Exit\n")
+    choice=input("\nEnter Item Name or Finish or Exit\n")
     if choice == "Exit":
         break
     elif choice.lower() in menu:
+        item = choice.lower()
         price= menu[choice.lower()]
-        quantity=input("Enter Quantity: ")
+        quantity=int(input("Enter Quantity: "))
+        cart.append([item, price, quantity])
+    elif choice.lower() == "finish":
+        recipt()
+        break
     else:
         print("Sorry, we dont have that yet.\n")
-        yesno=input("Want to add the item as suggestion?\n","Yes/No")
+        yesno=input("Want to add the item as suggestion?\nYes/No\n")
         if yesno.lower() == "yes":
             recomend=input("Tell us what do you want to add: ")
             Suggestion.append(recomend)
+            print("we accept ur suggestion", Suggestion)
         else:
             break
         
