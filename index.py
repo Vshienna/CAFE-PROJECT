@@ -20,8 +20,8 @@ def recipt():
     for item, price, quantity in cart:
         subtotal = price * quantity
         total += subtotal
-        print(f"{item} x {quantity} = {subtotal}")
-        print(f"Total = {total}")
+        print(f"{item} x {quantity} = Rp{subtotal}")
+        print(f"Total = Rp{total}")
 
 while True:
     viewmenu()
