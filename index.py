@@ -6,18 +6,19 @@ menu = {
 
 Suggestion = []
 cart = []
+personitem = []
 
 def viewmenu():
     print("=====MENU=====\n", 
           "(1)Expresso\n", 
           "(2)Latte\n", 
           "(3)Mathca\n")
-    print("\n====YOUR ORDER====\n", cart)
+    print(f"\n====YOUR ORDER====\n{cart}\n")
 
 def recipt():
     print("\n=====RECIPT====\n")
     total = 0
-    for item, price, quantity in cart:
+    for item, price, quantity in personitem:
         subtotal = price * quantity
         total += subtotal
         print(f"{item} x {quantity} = Rp{subtotal}")
@@ -30,13 +31,11 @@ while True:
     elif personname.lower() == "finish":
         recipt()
         break
-    personitem = []
-
     while True:
         viewmenu()
         choice=input(f"hey {personname}! what would you like to order? (or Next person)\n")
         if choice.lower() == "next":
-           finalorder = f"{personname}\n{personitem}"
+           finalorder = f"{personname}{personitem}"
            cart.append(finalorder)
            break
         elif choice.lower() in menu:
