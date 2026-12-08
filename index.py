@@ -24,25 +24,36 @@ def recipt():
         print(f"Total = Rp{total}")
 
 while True:
-    viewmenu()
-    choice=input("\nEnter Item Name or Finish or Exit\n")
-    if choice == "Exit":
+    personname = input("\nWho is ordering (or finish/exit) :\n")
+    if personname.lower() == "exit":
         break
-    elif choice.lower() in menu:
-        item = choice.lower()
-        price= menu[choice.lower()]
-        quantity=int(input("Enter Quantity: "))
-        cart.append([item, price, quantity])
-    elif choice.lower() == "finish":
+    elif personname.lower() == "finish":
         recipt()
         break
-    else:
-        print("Sorry, we dont have that yet.\n")
-        yesno=input("Want to add the item as suggestion?\nYes/No\n")
-        if yesno.lower() == "yes":
-            recomend=input("Tell us what do you want to add: ")
-            Suggestion.append(recomend)
-            print("we accept ur suggestion", Suggestion)
-        else:
+    personitem = []
+
+    while True:
+        viewmenu()
+        choice=input(f"hey {personname}! what would you like to order? (or Next person)\n")
+        if choice.lower() == "next":
+           finalorder = f"{personname}\n{personitem}"
+           cart.append(finalorder)
+           break
+        elif choice.lower() in menu:
+            item = choice.lower()
+            price= menu[choice.lower()]
+            quantity=int(input("Enter Quantity: "))
+            personitem.append([item, price, quantity])
+        elif choice.lower() == "finish":
+            recipt()
             break
+        else:
+            print("Sorry, we dont have that yet.\n")
+            yesno=input("Want to add the item as suggestion?\nYes/No\n")
+            if yesno.lower() == "yes":
+                recomend=input("Tell us what do you want to add: ")
+                Suggestion.append(recomend)
+                print("we accept ur suggestion", Suggestion)
+            else:
+                break
         
